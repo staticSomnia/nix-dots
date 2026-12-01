@@ -1,0 +1,27 @@
+diff --git a/pkgs/by-name/sm/sm64coopdx/package.nix b/pkgs/by-name/sm/sm64coopdx/package.nix
+index 42fab75dee7bb9..5e393fabd95fb1 100644
+--- a/pkgs/by-name/sm/sm64coopdx/package.nix
++++ b/pkgs/by-name/sm/sm64coopdx/package.nix
+@@ -49,12 +51,21 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-BIdKKIp6q9Vp2DByXzT9CJzOszFhjriiWBEqFwUT28M=";
+   };
+ 
+-  patches = [ ./no-update-check.patch ];
++  postPatch = ''
++    # make sure coopnet is properly unvendored
++    rm -r lib/coopnet
++  '';
++
++  patches = [
++    ./no-update-check.patch
++    ./unvendor-coopnet.patch
++  ];
+ 
+   nativeBuildInputs = [
+     makeWrapper
+     copyDesktopItems
+     imagemagick
++    pkg-config
+   ];
+ 
+   buildInputs = [

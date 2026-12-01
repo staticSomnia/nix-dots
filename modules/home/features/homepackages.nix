@@ -9,6 +9,7 @@
 
       home = {
         packages = with pkgs; [
+          proton-vpn
           qdirstat
           ffmpeg
           # gale
@@ -33,8 +34,7 @@
           rpcs3
           shadps4
           shadps4-qtlauncher
-          inputs'.egs-flake.packages.default
-          inputs'.quadra-rewrite.packages.quadra-rewrite
+          inputs'.quadra.packages.quadra
           inputs'.audiorelay.packages.audio-relay
           inputs'.freesmlauncher.packages.freesmlauncher
           inputs'.seanime-denshi.packages.seanime-denshi
@@ -44,6 +44,15 @@
       };
 
       programs = {
+
+        aria2.enable = true;
+        aria2p.enable = true;
+
+        vscode = {
+          enable = true;
+          package = pkgs.vscode.fhs;
+        };
+
         eza = {
           enable = true;
           icons = "always";

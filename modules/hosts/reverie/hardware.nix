@@ -1,4 +1,4 @@
-{
+{ inputs, ... }: {
   flake.nixosModules.reverieHardware =
     {
       config,
@@ -10,13 +10,20 @@
     {
       imports = [
         (modulesPath + "/installer/scan/not-detected.nix")
+        inputs.lanzaboote.nixosModules.lanzaboote
       ];
 
       boot = {
         kernelPackages = pkgs.linuxPackages_latest;
+
+        lanzaboote = {
+          enable = true;
+          pkiBundle = "/var/lib/sbctl";
+        };
+
         loader = {
           systemd-boot = {
-            enable = true;
+            enable = lib.mkForce false;
             consoleMode = "keep";
             configurationLimit = 5;
           };
@@ -98,6 +105,10 @@
       swapDevices = [
         { device = "/dev/disk/by-uuid/dce48e6e-342d-4ea5-937a-7c2d3b004798"; }
       ];
+
+      security.tpm2.enable = true;
+      security.tpm2.pkcs11.enable = true;  # expose /run/current-system/sw/lib/libtpm2_pkcs11.so
+      security.tpm2.tctiEnvironment.enable = true;  # TPM2TOOLS_TCTI and TPM2_PKCS11_TCTI env variables
 
       nixpkgs.hostPlatform = lib.mkDefault "x86_64-linux";
       hardware = {

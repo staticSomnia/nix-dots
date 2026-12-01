@@ -3,6 +3,7 @@
     environment.systemPackages = with pkgs; [
       inputs.nix-waywallen.packages.${pkgs.stdenv.hostPlatform.system}.waywallen
       inputs.nix-waywallen.packages.${pkgs.stdenv.hostPlatform.system}.waywallen-kde
+      sbctl
       piper
       cachix
       nix-output-monitor
@@ -56,6 +57,8 @@
     ];
 
     programs = {
+      tack.enable = true;
+
       appimage = {
         enable = true;
         binfmt = true;

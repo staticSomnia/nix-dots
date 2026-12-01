@@ -12,7 +12,7 @@
     home = {
       username = "somnia";
       homeDirectory = "/home/somnia";
-      stateVersion = "26.05";
+      stateVersion = "27.05";
       sessionVariables.EDITOR = "nvim";
     };
 

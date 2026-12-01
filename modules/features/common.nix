@@ -47,6 +47,7 @@
         "video"
         "i2c"
         "vboxusers"
+        "tss"
       ];
       shell = pkgs.fish;
     };
@@ -62,6 +63,17 @@
           "flakes"
         ];
         auto-optimise-store = true;
+        max-jobs = "auto";
+        cores = 0;
+
+        extra-substituters = [
+          "https://install.determinate.systems"
+          "https://cache.manic.systems"
+        ];
+        extra-trusted-public-keys = [
+          "cache.flakehub.com-3:hJuILl5sVK4iKm86JzgdXW12Y2Hwd5G07qKtHTOcDCM="
+          "cache.manic.systems-1:s6OZanN8Us8vRi0jVivP3qlMn0cYHBjBALKrNe5nH8s="
+        ];
       };
 
       gc = {
