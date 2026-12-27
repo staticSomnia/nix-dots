@@ -9,6 +9,7 @@
 
     programs.kdeconnect.enable = true;
     programs.kde-pim.enable = false;
+    programs.partition-manager.enable = true;
 
     environment.systemPackages = with pkgs; [
       kdePackages.krdp

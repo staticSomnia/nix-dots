@@ -3,7 +3,58 @@
 
     imports = [
       inputs.laminix.nixosModules.default
+      inputs.bootvine.nixosModules.default
     ];
+
+    nix = {
+      settings = {
+        trusted-users = [
+          "root"
+          "somnia"
+        ];
+        experimental-features = [
+          "nix-command"
+          "flakes"
+        ];
+        auto-optimise-store = true;
+        max-jobs = "auto";
+        cores = 0;
+
+        extra-substituters = [
+          "https://install.determinate.systems"
+          "https://cache.manic.systems"
+          "https://cache.lantian.pub/lantian"
+        ];
+        extra-trusted-public-keys = [
+          "cache.flakehub.com-3:hJuILl5sVK4iKm86JzgdXW12Y2Hwd5G07qKtHTOcDCM="
+          "cache.manic.systems-1:s6OZanN8Us8vRi0jVivP3qlMn0cYHBjBALKrNe5nH8s="
+          "lantian:WVGO7vsRMSEN+h7Lp7kv6SAmrkEXgUGbbXm7jMDjBuQ="
+        ];
+      };
+
+      gc = {
+        automatic = true;
+        dates = "weekly";
+        options = "--delete-older-than 14d";
+      };
+    };
+
+    security.pam.loginLimits = [
+      {
+        domain = "somnia";
+        item = "memlock";
+        type = "soft";
+        value = "unlimited";
+      }
+      {
+        domain = "somnia";
+        item = "memlock";
+        type = "hard";
+        value = "unlimited";
+      }
+    ];
+
+    services.bootvine.enable = true;
 
     environment.laminix.enable = true;
 
@@ -12,20 +63,8 @@
       FLAKE = "/home/somnia/nix";
       NH_FLAKE = "/home/somnia/nix";
       NH_HOME_FLAKE = "/home/somnia/nix";
+      TACK_NIX_CONF_TOKENS = "1";
     };
-
-    services.udev.packages = [
-      (pkgs.writeTextDir "lib/udev/rules.d/70-linksy-usb.rules" ''
-        ACTION=="remove", GOTO="linksy_usb_end"
-        SUBSYSTEM!="usb", GOTO="linksy_usb_end"
-        ENV{DEVTYPE}!="usb_device", GOTO="linksy_usb_end"
-        ATTR{idVendor}=="18d1", ATTR{idProduct}=="2d0[0-5]", TAG+="uaccess", GOTO="linksy_usb_end"
-        IMPORT{builtin}="usb_id"
-        ENV{ID_USB_INTERFACES}=="*:060101:*", TAG+="uaccess"
-        ENV{ID_USB_INTERFACES}=="*:ff4201:*", TAG+="uaccess"
-        LABEL="linksy_usb_end"
-      '')
-    ];
 
     time.timeZone = "Asia/Riyadh";
 
@@ -46,41 +85,8 @@
         "gamemode"
         "video"
         "i2c"
-        "vboxusers"
-        "tss"
       ];
       shell = pkgs.fish;
-    };
-
-    nix = {
-      settings = {
-        trusted-users = [
-          "root"
-          "somnia"
-        ];
-        experimental-features = [
-          "nix-command"
-          "flakes"
-        ];
-        auto-optimise-store = true;
-        max-jobs = "auto";
-        cores = 0;
-
-        extra-substituters = [
-          "https://install.determinate.systems"
-          "https://cache.manic.systems"
-        ];
-        extra-trusted-public-keys = [
-          "cache.flakehub.com-3:hJuILl5sVK4iKm86JzgdXW12Y2Hwd5G07qKtHTOcDCM="
-          "cache.manic.systems-1:s6OZanN8Us8vRi0jVivP3qlMn0cYHBjBALKrNe5nH8s="
-        ];
-      };
-
-      gc = {
-        automatic = true;
-        dates = "weekly";
-        options = "--delete-older-than 14d";
-      };
     };
 
     nixpkgs.config.allowUnfree = true;

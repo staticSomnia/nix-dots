@@ -10,21 +10,21 @@
     {
       imports = [
         (modulesPath + "/installer/scan/not-detected.nix")
-        inputs.lanzaboote.nixosModules.lanzaboote
+        # inputs.lanzaboote.nixosModules.lanzaboote
       ];
 
       boot = {
         kernelPackages = pkgs.linuxPackages_latest;
 
-        lanzaboote = {
-          enable = true;
-          pkiBundle = "/var/lib/sbctl";
-        };
+        # lanzaboote = {
+        #   enable = true;
+        #   pkiBundle = "/var/lib/sbctl";
+        # };
 
         loader = {
           systemd-boot = {
-            enable = lib.mkForce false;
-            consoleMode = "keep";
+            enable = true;
+            consoleMode = "max";
             configurationLimit = 5;
           };
 
@@ -49,14 +49,13 @@
           "i2c-dev"
           "i2c-piix4"
         ];
-        extraModulePackages = [ config.boot.kernelPackages.nvidia_x11 ];
+        extraModulePackages = [ ];
         supportedFilesystems = [ "ntfs" ];
         kernelParams = [
           "video=DP-3:2560x1440@180"
           "nvidia-drm.modeset=1"
           "nvidia-drm.fbdev=1"
           "acpi_enforce_resources=lax"
-          "pci=assign-busses"
           "zswap.enabled=1"
           "zswap.max_pool_percent=50"
           "zswap.shrinker_enabled=1"
@@ -107,8 +106,10 @@
       ];
 
       security.tpm2.enable = true;
-      security.tpm2.pkcs11.enable = true;  # expose /run/current-system/sw/lib/libtpm2_pkcs11.so
-      security.tpm2.tctiEnvironment.enable = true;  # TPM2TOOLS_TCTI and TPM2_PKCS11_TCTI env variables
+      security.tpm2.pkcs11.enable = true; # expose /run/current-system/sw/lib/libtpm2_pkcs11.so
+      security.tpm2.tctiEnvironment.enable = true; # TPM2TOOLS_TCTI and TPM2_PKCS11_TCTI env variables
+
+      # services.cachyos-eac.enable = true;
 
       nixpkgs.hostPlatform = lib.mkDefault "x86_64-linux";
       hardware = {

@@ -1,8 +1,7 @@
 { inputs, ... }: {
   flake.modules.nixos.packages = { pkgs, ... }: {
     environment.systemPackages = with pkgs; [
-      inputs.nix-waywallen.packages.${pkgs.stdenv.hostPlatform.system}.waywallen
-      inputs.nix-waywallen.packages.${pkgs.stdenv.hostPlatform.system}.waywallen-kde
+      inputs.waywallen.packages.${pkgs.stdenv.hostPlatform.system}.waywallen-layer-shell
       sbctl
       piper
       cachix
@@ -23,7 +22,7 @@
       pulseaudio
       python3
       xwayland-satellite
-      harfbuzzFull
+      harfbuzzFull # this is for l4d2 so it doesnt crash
       imagemagick
       cliphist
       wget
@@ -33,23 +32,14 @@
       btop
       tree
       feh
-      mpv
       bubblewrap
       mpvpaper
       playerctl
       winetricks
+      protontricks
       wineWow64Packages.stable
+      linux-wallpaperengine
       javaPackages.compiler.temurin-bin.jdk-25
-      python314Packages.huggingface-hub
-      python314Packages.hf-transfer
-      # (pkgs.llama-cpp.override {
-      #   cudaSupport = true;
-      #   rocmSupport = false;
-      #   vulkanSupport = false;
-      #   metalSupport = false;
-      #   openclSupport = false;
-      #   inherit (pkgs) cudaPackages;
-      # })
     ];
 
     fonts.packages = with pkgs; [
@@ -68,8 +58,6 @@
             pkgs.libxcrypt-legacy
             pkgs.libva
             pkgs.libdrm
-            # pkgs.python312
-            # pkgs.python312Packages.torch
           ];
         };
       };

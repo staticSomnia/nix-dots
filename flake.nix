@@ -2,9 +2,12 @@
 
   description = "Somnia's NixOS configuration";
 
-  outputs = { self, ... }@args:
+  outputs =
+    { self, ... }@args:
     let
-      inputs = (import ./.tack) { overrides = args.tackOverrides or { }; } // { inherit self; };
+      inputs = (import ./.tack) { overrides = args.tackOverrides or { }; } // {
+        inherit self;
+      };
     in
-      inputs.flake-parts.lib.mkFlake { inherit inputs; } (inputs.import-tree ./modules);
+    inputs.flake-parts.lib.mkFlake { inherit inputs; } (inputs.import-tree ./modules);
 }

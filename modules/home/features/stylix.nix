@@ -3,7 +3,7 @@
     imports = [ inputs.stylix.homeModules.stylix ];
 
     stylix = {
-      enable = true;
+      enable = false;
       # base16Scheme = "${pkgs.base16-schemes}/share/themes/gruvbox-dark.yaml";
       image = /home/somnia/walls/oilpaint.jpg;
 

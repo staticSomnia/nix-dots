@@ -9,10 +9,11 @@
 
       home = {
         packages = with pkgs; [
+          osu-lazer-bin
           proton-vpn
           qdirstat
           ffmpeg
-          # gale
+          gale
           faugus-launcher
           sm64coopdx
           goverlay
@@ -34,16 +35,31 @@
           rpcs3
           shadps4
           shadps4-qtlauncher
-          inputs'.quadra.packages.quadra
-          inputs'.audiorelay.packages.audio-relay
-          inputs'.freesmlauncher.packages.freesmlauncher
-          inputs'.seanime-denshi.packages.seanime-denshi
-          inputs'.butter.packages.default
+          # inputs.audiorelay.packages.${pkgs.stdenv.hostPlatform.system}.audio-relay
+          inputs.freesmlauncher.packages.${pkgs.stdenv.hostPlatform.system}.freesmlauncher
+          inputs.seanime-denshi.packages.${pkgs.stdenv.hostPlatform.system}.seanime-denshi
+          inputs.butter.packages.${pkgs.stdenv.hostPlatform.system}.default
+          (inputs.quadra.packages.${pkgs.stdenv.hostPlatform.system}.quadra.overrideAttrs (old: {
+            checkFlags = (old.checkFlags or [ ]) ++ [
+              "--skip=backend::quadra_rosemary::tests::the_light_archive_is_used_when_it_starts"
+            ];
+          }))
           config.programs.rosemary.package
         ];
       };
 
       programs = {
+        nix-search-tv.enable = true;
+
+        television.enable = true;
+
+        mpv = {
+          enable = true;
+          scripts = [
+            inputs.material-osc.packages.${pkgs.stdenv.hostPlatform.system}.default
+            pkgs.mpvScripts.thumbfast
+          ];
+        };
 
         aria2.enable = true;
         aria2p.enable = true;

@@ -6,7 +6,7 @@
     ];
 
     environment.systemPackages = with pkgs; [
-      pcmanfm-qt
+      luciole
     ];
 
     programs = {
@@ -20,6 +20,23 @@
       };
 
       kdeconnect.enable = true;
+    };
+
+    systemd.user.units."xdg-desktop-autostart.target".enable = false;
+
+    services.gnome.gnome-keyring.enable = true;
+    security.pam.services.greetd.enableGnomeKeyring = true;
+
+    xdg.portal = {
+      enable = true;
+      config.umbriel = {
+        "org.freedesktop.impl.portal.FileChooser" = [
+          "luciole"
+          "gtk"
+        ];
+        "org.freedesktop.portal.Screenshot" = [ "umbriel" ];
+        "org.freedesktop.portal.ScreenCast" = [ "umbriel" ];
+      };
     };
   };
 }

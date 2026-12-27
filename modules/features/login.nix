@@ -5,8 +5,8 @@
 
     # services.displayManager.gdm.enable = true;
 
-    services.displayManager.plasma-login-manager.enable = true;
+    # services.displayManager.plasma-login-manager.enable = true;
 
-    # services.displayManager.noctalia-greeter.enable = true;
+    services.displayManager.noctalia-greeter.enable = true;
   };
 }

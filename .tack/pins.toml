@@ -3,9 +3,10 @@ gh = "github:{path}"
 
 [all_follow]
 nixpkgs = "nixpkgs"
-# nixpkgs = ["nixpkgs-stable", "nixpkgs-unstable"]
 
-[inputs]
+##########################
+### System & Utilities ###
+##########################
 
 [inputs.nixpkgs]
 url = "gh:nixos/nixpkgs/nixos-unstable"
@@ -13,57 +14,67 @@ url = "gh:nixos/nixpkgs/nixos-unstable"
 [inputs.home-manager]
 url = "gh:nix-community/home-manager"
 
-[inputs.audiorelay]
-url = "gh:70705/audiorelay-flake"
-
-[inputs.breeze-enhanced]
-url = "path:/home/somnia/git/BreezeEnhanced"
-
-[inputs.butter]
-url = "gh:microlift/butter"
-
 [inputs.determinate]
 url = "https://flakehub.com/f/DeterminateSystems/determinate/*"
+exclude_follow = ["nixpkgs"]
+
+[inputs.cachyos]
+url = "gh:xddxdd/nix-cachyos-kernel"
 exclude_follow = ["nixpkgs"]
 
 [inputs.flake-parts]
 url = "gh:hercules-ci/flake-parts"
 
-[inputs.freesmlauncher]
-url = "gh:FreesmTeam/FreesmLauncher"
-
 [inputs.import-tree]
 url = "gh:vic/import-tree"
 
-[inputs.kwin-effects-better-blur-dx]
-url = "gh:xarblu/kwin-effects-better-blur-dx"
+[inputs.wrappers]
+url = "gh:BirdeeHub/nix-wrapper-modules"
 
 [inputs.laminix]
 url = "gh:jackboykin/laminix"
 
-[inputs.lanzaboote]
-url = "gh:nix-community/lanzaboote/v1.2.0"
+[inputs.bootvine]
+url = "git+https://codeberg.org/wvhulle/bootvine"
 
-[inputs.lazyvim]
-url = "gh:pfassina/lazyvim-nix"
+# [inputs.lanzaboote]
+# url = "gh:nix-community/lanzaboote/v1.2.0"
 
-[inputs.nix-waywallen]
-url = "gh:gettbitgirl/nix-waywallen"
 
-[inputs.nixcord]
-url = "gh:4evy/nixcord"
+##############################
+### Window Manager & Shell ###
+##############################
+
+[inputs.umbriel]
+url = "gh:noctalia-dev/umbriel/cachix"
 
 [inputs.noctalia]
 url = "gh:noctalia-dev/noctalia/cachix"
 
-[inputs.nvf]
-url = "gh:notashelf/nvf"
+
+################
+### Programs ###
+################
+
+[inputs.waywallen]
+url = "gh:gettbitgirl/nix-waywallen"
+
+[inputs.butter]
+url = "gh:microlift/butter"
+
+[inputs.freesmlauncher]
+url = "gh:FreesmTeam/FreesmLauncher"
+
+[inputs.lazyvim]
+url = "gh:pfassina/lazyvim-nix"
+
+[inputs.nixcord]
+url = "gh:4evy/nixcord"
+[inputs.rosemary]
+url = "gh:microlift/rosemary"
 
 [inputs.quadra]
 url = "gh:QuadraHQ/quadra"
-
-[inputs.rosemary]
-url = "gh:microlift/rosemary"
 
 [inputs.seanime-denshi]
 url = "path:/home/somnia/git/seanime-denshi.nix"
@@ -71,11 +82,19 @@ url = "path:/home/somnia/git/seanime-denshi.nix"
 [inputs.spicetify-nix]
 url = "gh:Gerg-L/spicetify-nix"
 
+
+###############
+### Theming ###
+###############
+
+[inputs.material-osc]
+url = "gh:brahmkshatriya/material-osc"
+
 [inputs.stylix]
 url = "gh:danth/stylix"
 
-[inputs.umbriel]
-url = "gh:noctalia-dev/umbriel/cachix"
+[inputs.kwin-effects-better-blur-dx]
+url = "gh:xarblu/kwin-effects-better-blur-dx"
 
-[inputs.wrappers]
-url = "gh:BirdeeHub/nix-wrapper-modules"
+[inputs.breeze-enhanced]
+url = "path:/home/somnia/git/BreezeEnhanced"

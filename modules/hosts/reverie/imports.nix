@@ -10,17 +10,15 @@
       audio
       networking
       steam
-      plymouth
+      eac
 
-      # Desktops
+      ### Desktops
 
-      kde
+      # kde
+      umbriel
       # gnome
       # niri
       # hyprland
-      # umbriel
-
-      # other
     ];
   };
 }
